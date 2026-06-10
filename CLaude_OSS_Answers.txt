@@ -1,0 +1,36 @@
+CLAUDE FOR OSS - APPLICATION ANSWERS
+=====================================
+
+Name: Rizki Ramdani
+Email: alkucluki99@gmail.com
+Organization/Project: pearl-indexer
+GitHub Profile: https://github.com/rizkir443
+Repository URL: https://github.com/rizkir443/pearl-indexer
+Team Size: 1
+Country/Region: Indonesia
+License: MIT
+
+---
+
+PROJECT DESCRIPTION:
+
+Pearl Indexer is an open-source blockchain indexing toolkit designed to run on Android mobile devices via Termux. It provides a lightweight, portable infrastructure for syncing and querying on-chain data from the Pearl ecosystem, making blockchain participation accessible to developers without dedicated server hardware. The project includes automated tunneling via Cloudflare, indexer API serving, and mobile-optimized deployment scripts.
+
+---
+
+HOW WILL YOU USE CLAUDE? (USE CASE):
+
+I maintain Pearl Indexer as a solo developer. Claude will assist with:
+1. Debugging and reviewing Python/Bash automation scripts for indexer deployment
+2. Writing technical documentation and user guides for mobile-first blockchain tooling
+3. Analyzing indexer logs and optimizing sync performance
+4. Drafting Twitter/X outreach content to grow the open-source contributor community
+5. Translating complex blockchain indexing concepts into accessible tutorials
+
+---
+
+TIPS PENGIRIMAN:
+- Pastikan repo https://github.com/rizkir443/pearl-indexer sudah PUBLIC
+- Pastikan ada file LICENSE (MIT) di repo
+- Jangan lupa aktifkan 2FA di GitHub
+

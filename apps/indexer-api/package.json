@@ -1,0 +1,16 @@
+{
+  "name": "@pearlscriptions/indexer-api",
+  "version": "1.1.2",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/indexer.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node src/server.js",
+    "serve": "node --max-old-space-size=5120 src/cli.js serve",
+    "sync": "node --max-old-space-size=1024 src/cli.js sync",
+    "status": "node src/cli.js status",
+    "digest": "node src/cli.js digest",
+    "registry:check": "node src/cli.js registry:check"
+  }
+}
