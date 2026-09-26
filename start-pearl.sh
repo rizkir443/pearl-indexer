@@ -4,6 +4,16 @@
 
 set -e
 
+# Checkout location of this repo on the device. The helper scripts
+# (push-github.sh / fix-push.sh) clone it as ~/pearl-indexer, so use the
+# same path here instead of a different ~/indexer directory.
+INDEXER_DIR="$HOME/pearl-indexer"
+if [ ! -d "$INDEXER_DIR" ]; then
+  echo "❌ Indexer checkout not found at $INDEXER_DIR"
+  echo "   Clone this repo there first, then re-run ./start-pearl.sh"
+  exit 1
+fi
+
 echo "🚀 Starting Pearl services..."
 echo ""
 
@@ -30,7 +40,7 @@ echo "  ⏳ Waiting for tunnel URL..."
 TUNNEL_URL=""
 for i in {1..15}; do
   sleep 2
-  TUNNEL_URL=$(grep -oP 'https://[a-z0-9-]+\.trycloudflare\.com' ~/cloudflared.log 2>/dev/null | head -1)
+  TUNNEL_URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' ~/cloudflared.log 2>/dev/null | head -1)
   if [ -n "$TUNNEL_URL" ]; then
     echo "  ✅ Tunnel URL: $TUNNEL_URL"
     break
@@ -45,7 +55,7 @@ fi
 
 # 3. Update .env with new tunnel URL
 echo "[4/6] 🔄 Updating config with new URL..."
-INDEXER_ENV="$HOME/indexer/.env"
+INDEXER_ENV="$INDEXER_DIR/.env"
 if [ -n "$TUNNEL_URL" ] && [ -f "$INDEXER_ENV" ]; then
   # Check if URL changed
   OLD_URL=$(grep "^PRL20_OPERATOR_PUBLIC_URL=" "$INDEXER_ENV" | cut -d= -f2-)
@@ -74,7 +84,7 @@ fi
 
 # 4. Start Indexer (picks up fresh .env)
 echo "[5/6] 📡 Starting Indexer API..."
-cd ~/indexer
+cd "$INDEXER_DIR"
 npm run indexer:serve > ~/indexer-api.log 2>&1 &
 INDEXER_PID=$!
 echo "  ⏳ Waiting for indexer..."
@@ -115,7 +125,7 @@ if [ "$INDEXER_READY" = true ]; then
     echo "     Restarting indexer to pick up config..."
     pkill -f "node.*cli.js serve" 2>/dev/null || true
     sleep 2
-    cd ~/indexer
+    cd "$INDEXER_DIR"
     npm run indexer:serve > ~/indexer-api.log 2>&1 &
     sleep 5
     echo "  ✅ Indexer restarted"
